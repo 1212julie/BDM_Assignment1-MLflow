@@ -1,0 +1,30 @@
+artifact_path: mlflow-artifacts:/1/models/m-aefc69ba09bb4d07b50ee3f123f40408/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.10.12
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.5.2
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.16.0
+model_id: m-aefc69ba09bb4d07b50ee3f123f40408
+model_size_bytes: 2609
+model_uuid: m-aefc69ba09bb4d07b50ee3f123f40408
+prompts: null
+run_id: 1fbf344aeb0c4d1291b0747bfbba7368
+signature:
+  inputs: '[{"type": "double", "name": "Speed", "required": true}, {"type": "string",
+    "name": "Direction", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-09-22 11:23:21.548497'

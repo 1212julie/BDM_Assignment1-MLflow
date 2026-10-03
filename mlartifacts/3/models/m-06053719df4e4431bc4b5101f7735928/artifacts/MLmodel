@@ -1,0 +1,35 @@
+artifact_path: /home/julie/ITU/BigData/BDM_Assignment1-MLflow/mlartifacts/3/models/m-06053719df4e4431bc4b5101f7735928/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.10.12
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.5.2
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.16.0
+model_id: m-06053719df4e4431bc4b5101f7735928
+model_size_bytes: 3182
+model_uuid: m-06053719df4e4431bc4b5101f7735928
+prompts: null
+run_id: 95745c7a5b6b412f8ee26c4f53bbcf95
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "Speed", "required": true}, {"type": "string",
+    "name": "Direction", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-09-30 09:44:03.509334'
