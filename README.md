@@ -3,11 +3,9 @@
 ## How to run project 
 
 1. In the first terminal:
-  * source .venv/bin/activate
   * mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db
 
 2. In the second terminal:
-  * source .venv/bin/activate
   * export MLFLOW_TRACKING_URI=http://127.0.0.1:5000
   * mlflow run . --experiment-name Orkney-wind-power-forecasting
 
@@ -25,7 +23,6 @@ In this assignment, you will design, implement, and serve a **reproducible machi
 In the assignment repository you will find a Jupyter Notebook `exploration.ipynb` with detailed instructions and helper code to get you started. Go through the steps in this notebook to get familiar with the datasets, pipelines, and working with MLflow. Your final project should solve the tasks mentioned below in the *Task description*.
 
 ---
-
 
 ## Task description
 

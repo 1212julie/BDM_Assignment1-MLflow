@@ -1,7 +1,6 @@
 ########################################################################################################################
 # Import libaries
 
-
 import pandas as pd
 import numpy as np
 import sklearn
@@ -25,27 +24,27 @@ import matplotlib.pyplot as plt
 
 from mlflow.models import infer_signature # could maybe do withput?
 
+# sets the alignment type, the features to use and name of the model to register in MLflow
 ALIGNMENT = "resample_3h"      # or "inner_join"
 FEATURES = ["Speed", "Direction"]
 MODEL_NAME = "orkney-wind-power"
 
 ########################################################################################################################
 
-
-
 # Load the data
-
 def load_data(alignment):
     power = pd.read_csv("data/power.csv", parse_dates=["time"], index_col="time")
-    power = power.drop(columns=["ANM", "Non-ANM"])
+    power = power.drop(columns=["ANM", "Non-ANM"]) #part of the total power
     wind = pd.read_csv("data/weather.csv", parse_dates=["time"], index_col="time")
-    wind = wind.drop(columns=["Lead_hours", "Source_time"])
+    wind = wind.drop(columns=["Lead_hours", "Source_time"]) # describes the forecast itself rather than the weather
 
+    # average power data into 3-hour intervals
     if alignment == "resample_3h":
         power = power.resample("3h").mean()
     elif alignment != "inner_join":
         raise ValueError(f"Unknown alignment: {alignment}")
 
+    # removes rows with NaN values in the "Total" column and sorts the index
     return power.join(wind, how="inner").dropna(subset=["Total"]).sort_index()
 
 
@@ -90,7 +89,7 @@ with mlflow.start_run(run_name="Ridge_RandomForest_Orkney") as run:
         {
             "model": [Ridge()],
             "preprocess__speed__scaler": [StandardScaler(), MinMaxScaler(), RobustScaler()],
-            "model__alpha": [0.01, 0.1, 1, 10, 100],
+            "model__alpha": [0.01, 0.1, 1, 10, 100], # strength of the penalty
         },
         {
             "model": [RandomForestRegressor(random_state=42, n_jobs=-1)],
