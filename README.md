@@ -1,5 +1,18 @@
 # Forecasting Wind Power Production in Orkney
 
+## How to run project 
+
+1. In the first terminal:
+  * source .venv/bin/activate
+  * mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db
+
+2. In the second terminal:
+  * source .venv/bin/activate
+  * export MLFLOW_TRACKING_URI=http://127.0.0.1:5000
+  * mlflow run . --experiment-name Orkney-wind-power-forecasting
+
+## Introduction
+
 The Orkney archipelago in the UK generates more than its net electricity needs from renewable energy, primarily wind power. However, wind power production is inherently variable and difficult to predict. Accurate forecasting is critical for grid stability, planning, and efficient energy distribution.
 
 In this assignment, you will design, implement, and serve a **reproducible machine learning pipeline** that predicts wind power generation in Orkney using real-world historical power data and weather forecasts. The emphasis is not on achieving the best possible accuracy, but on demonstrating good practices in **data engineering, modeling, reproducibility, and deployment** across the full machine learning lifecycle.

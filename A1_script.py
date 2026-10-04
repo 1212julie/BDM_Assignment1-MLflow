@@ -110,6 +110,23 @@ with mlflow.start_run(run_name="Ridge_RandomForest_Orkney") as run:
 
     grid_search.fit(X_train, y_train)
 
+    # one child run per grid-search parameter combination
+    cv = pd.DataFrame(grid_search.cv_results_)
+    for i, p in enumerate(cv["params"]):
+        child_params = {k: (v if isinstance(v, (int, float, str, type(None))) else type(v).__name__)
+                        for k, v in p.items()}
+        with mlflow.start_run(run_name=f"{child_params['model']}_{i}", nested=True):
+            mlflow.log_params(child_params)
+            mlflow.log_metric("cv_MAE", -cv.loc[i, "mean_test_score"])
+            mlflow.log_metric("cv_MAE_std", cv.loc[i, "std_test_score"])
+    #cv["model_name"] = cv["param_model"].apply(lambda m: type(m).__name__)
+    #for m, g in cv.groupby("model_name"):
+    #    mlflow.log_metric(f"cv_MAE_{m}", -g["mean_test_score"].max())
+
+    os.makedirs("plots", exist_ok=True)
+    cv.to_csv("plots/cv_results.csv", index=False)
+    mlflow.log_artifact("plots/cv_results.csv")
+
     # evaluate on the held-out test set
     preds = grid_search.predict(X_test)
     mae = mean_absolute_error(y_test, preds)
@@ -130,9 +147,6 @@ with mlflow.start_run(run_name="Ridge_RandomForest_Orkney") as run:
     mlflow.log_metric("RMSE", rmse)
     mlflow.log_metric("r2", r2)
     mlflow.log_input(mlflow.data.from_pandas(resample_joined.reset_index()), context="training")
-
-    pd.DataFrame(grid_search.cv_results_).to_csv("plots/cv_results.csv", index=False)
-    mlflow.log_artifact("plots/cv_results.csv")
 
     # predictions on future.csv + plot as artifact
     future_preds = grid_search.predict(X_future)
